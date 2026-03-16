@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>10-sinf Tezkor Bellashuv</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<section class="landing-screen" id="landing-screen">
+		<div class="landing-content">
+			<p class="eyebrow">Informatika amaliy mashg'ulot</p>
+			<h1>10-A yoki 10-B sinfini tanlang</h1>
+			<p class="hero-copy">
+				Sinf tanlangandan keyin alohida bellashuv sahifasi ochiladi. Har bir o'quvchi savol javobidagi so'zlarni
+				sichqoncha bilan ushlab chapga yoki o'ngga sudrab to'g'ri tartibga keltiradi.
+			</p>
+			<div class="class-grid landing-grid" id="class-grid"></div>
+		</div>
+	</section>
+
+	<section class="app-screen hidden" id="app-screen">
+		<div class="page-shell full-stage">
+			<header class="hero compact">
+				<div>
+					<p class="eyebrow">Tanlangan sinf</p>
+					<h1 id="class-page-title">10-A sinfi bellashuvi</h1>
+					<p class="hero-copy" id="status-text">Juftlik tayyorlanmoqda.</p>
+				</div>
+				<div class="hero-stats">
+					<div class="stat-card">
+						<span>Sinf</span>
+						<strong id="selected-class-label">Tanlanmagan</strong>
+					</div>
+					<div class="stat-card">
+						<span>Juftlik</span>
+						<strong id="pair-counter">0 / 0</strong>
+					</div>
+				</div>
+			</header>
+
+			<main class="layout game-layout">
+				<section class="panel status-panel">
+					<div class="panel-head">
+						<h2>Jarayon</h2>
+						<p>Natijalar yakunda scoreboardda ko'rinadi.</p>
+					</div>
+					<div class="status-boxes">
+						<article class="status-box">
+							<span>Qolgan o'quvchilar</span>
+							<strong id="remaining-count">0</strong>
+						</article>
+						<article class="status-box">
+							<span>Yakunlaganlar</span>
+							<strong id="finished-count">0</strong>
+						</article>
+						<article class="status-box accent">
+							<span>Eng yaxshi vaqt</span>
+							<strong id="best-time">--</strong>
+						</article>
+					</div>
+				</section>
+
+				<section class="panel duel-panel">
+					<div class="panel-head">
+						<h2>Bellashuv paneli</h2>
+						<p>So'zlarni ushlab, chapga yoki o'ngga sudrab javobni to'g'ri yig'ing.</p>
+					</div>
+					<div class="duel-grid" id="duel-grid">
+						<article class="player-card" data-player-slot="0">
+							<div class="player-head">
+								<span class="badge">1-o'quvchi</span>
+								<h3 id="player-0-name">Kutilyapti</h3>
+							</div>
+							<div class="question-box">
+								<p class="question-label">Savol</p>
+								<p id="player-0-question" class="question-text">Sinf tanlangandan keyin savol shu yerda ko'rinadi.</p>
+							</div>
+							<div class="hint-box">
+								<p class="question-label">Javob so'zlari</p>
+								<div id="player-0-scramble" class="word-bank"></div>
+							</div>
+							<div class="hint-box answer-box">
+								<p class="question-label">To'g'ri tartib</p>
+								<div id="player-0-answer" class="word-bank answer-bank"></div>
+							</div>
+							<div class="timer" id="player-0-timer">00:00.000</div>
+							<div class="player-actions">
+								<button id="player-0-start" class="action-btn primary" type="button" disabled>Boshlash</button>
+							</div>
+							<p id="player-0-result" class="player-result">Natija kutilmoqda.</p>
+						</article>
+
+						<article class="player-card" data-player-slot="1">
+							<div class="player-head">
+								<span class="badge">2-o'quvchi</span>
+								<h3 id="player-1-name">Kutilyapti</h3>
+							</div>
+							<div class="question-box">
+								<p class="question-label">Savol</p>
+								<p id="player-1-question" class="question-text">1-o'quvchi tugatgach savol chiqadi.</p>
+							</div>
+							<div class="hint-box">
+								<p class="question-label">Javob so'zlari</p>
+								<div id="player-1-scramble" class="word-bank"></div>
+							</div>
+							<div class="hint-box answer-box">
+								<p class="question-label">To'g'ri tartib</p>
+								<div id="player-1-answer" class="word-bank answer-bank"></div>
+							</div>
+							<div class="timer" id="player-1-timer">00:00.000</div>
+							<div class="player-actions">
+								<button id="player-1-start" class="action-btn primary" type="button" disabled>Boshlash</button>
+							</div>
+							<p id="player-1-result" class="player-result">Natija kutilmoqda.</p>
+						</article>
+					</div>
+
+					<div class="duel-footer">
+						<button id="back-btn" class="action-btn ghost" type="button">Sinf tanlashga qaytish</button>
+						<button id="restart-btn" class="action-btn ghost" type="button" disabled>Qayta boshlash</button>
+						<button id="next-pair-btn" class="action-btn secondary" type="button" disabled>Keyingi juftlik</button>
+					</div>
+				</section>
+
+				<section class="panel scoreboard-panel hidden" id="scoreboard-panel">
+					<div class="panel-head">
+						<h2>Yakuniy scoreboard</h2>
+						<p>Natijalar eng kam vaqt bo'yicha saralandi.</p>
+					</div>
+					<div class="table-wrap">
+						<table>
+							<thead>
+								<tr>
+									<th>O'rin</th>
+									<th>O'quvchi</th>
+									<th>Sinf</th>
+									<th>Vaqt</th>
+									<th>Savol</th>
+								</tr>
+							</thead>
+							<tbody id="scoreboard-body">
+								<tr>
+									<td colspan="5" class="empty-row">Natijalar hozircha yo'q.</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+			</main>
+		</div>
+	</section>
+
+	<script src="script.js"></script>
+</body>
+
+</html>
